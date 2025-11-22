@@ -356,47 +356,21 @@ recommendations for client authentication are restricted to mechanisms that
 protect their secrets or keys from replay attacks or compromise by unprivileged
 processes.
 
-## Why alternatives are not recommended
+## Alternatives
 
-### Web tokens
+This document does not attempt to enumerate alternatives, as
+it would be impossible to be comprehensive. It is RECOMMENDED
+that implementations seeking alternative approaches to
+authentication consider the reasoning behind this document's
+requirements for an approach to client authentication and
+expect that other implementations will do the same. Implementations
+MAY do so anyway if they do not require cross-vendor interoperability
+or otherwise compensate for the challenges created by alternatives
+that do not fulfil this document's requirements.
 
-OAuth or JSON web tokens alone require HTTP to validate, so would
-not be a solution for encrypted DNS protocols other than DoH.  Web
-access tokens can be used as certificate-bound access tokens in
-combination with mTLS if they are needed to prove identity with
-another authorization server, as described in {{?RFC8705}}.
-
-### HTTP authentication
-
-HTTP authentication as defined in {{?RFC9110}} provides a basic
-authentication scheme for the HTTP protocol. Unless it is used with
-TLS, i.e. over HTTPS, the credentials are encoded but not encrypted
-which is insecure. As TLS is already used by the encrypted DNS
-protocols in this document's scope, it is simpler to handle client
-authentication and authorization at the TLS layer.  Additionally,
-mTLS is more broadly-adopted than HTTP authentication. HTTP
-authentication would only be a viable option for DoH, and not
-extensible to other encrypted DNS solutions.
-
-### FIDO
-
-Web Authentication (WebAuthN) and the FIDO2 Client to Authenticator
-Protocol (CTAP) use CBOR Object Signing and Encryption (COSE),
-described in {{?RFC8812}}. FIDO and WebAuthN are passkey solutions
-designed to replace passwords for user authentication for online
-services, and they are not typically used for general client
-authentication. Passkeys are unique for each online service and
-require user input for registration, and would require DNS servers
-to support the WebAuthN protocol. Additionally, each sign-in requires
-user input for local verification, using biometric, local PIN, or
-a FIDO security key.
-
-### Designing a novel solution
-
-Designing a novel solution is never recommended when there is an
-existing standard that meets the requirements.  Doing so would make
-the encrypted DNS solution more difficult and time-consuming to
-adopt, and most likely would introduce vendor lock-in.
+A few examples:
+- Use of HTTP-specific authentication mechanisms will eliminate interoperability with DoT and DoQ protocols, which might be acceptable if all applicable deployments only use DoH
+- Use of FIDO and WebAuthN require user input for registration, which might be acceptable if all applicable deployments are managed by the same identity provider such as a single employer
 
 # Operational Considerations
 
